@@ -188,7 +188,7 @@ For Rust users ([docs.rs/arrowspace](https://docs.rs/arrowspace)); the Python bi
 - Builder defaults match the 0.31 defaults above (`eps=0.5`, `k=12`, `topk=6`, `p=2.0`, `sigma=None` meaning σ := eps); override via `with_lambda_graph(eps, k, topk, p, sigma_override)`.
 - `with_seed(3407)` makes clustering, sampling, and λ read-out reproducible: identical input and configuration yield bit-identical λ vectors.
 - The λτ read-out is bounded to $$[0, 1]$$ even when the selected synthesis τ lies outside that interval; behavior within $$[0, 1]$$ is unchanged.
-- v0.31 adds `try_append_items` for frozen-graph append with an explicit recompute status, fused multi-weight lambda-aware search, and an opt-in `feature-diffusion` module over the feature Laplacian. These are Rust-core APIs; pyarrowspace 0.31.0 does not expose them as Python methods.
+- v0.31 adds Rust-only APIs: `try_append_items` promotes a batch scored against the frozen graph and reports whether the caller should rebuild; `try_search_lambda_aware_multi` and `try_search_lambda_aware_hybrid_multi` scan multiple blend weights in one pass; and the opt-in `feature-diffusion` module provides `FeatureWalk` over the feature Laplacian. The Python bindings do not expose these APIs in 0.31.0.
 - `TauMode` synthesis policies for the per-item lambda-tau score (distinct from the query-time alpha-beta blend `tau`): `Median` (default), `Mean`, `Percentile(f64)`, `Fixed(f64)`.
 - Fallible variants `try_prepare_query_item` / `try_search_lambda_aware` return `ArrowSpaceError::DegenerateLambda` instead of panicking; the panicking twins `prepare_query_item` / `search_lambda_aware` are deprecated since 0.27.
 - `range_search` for radius queries.
