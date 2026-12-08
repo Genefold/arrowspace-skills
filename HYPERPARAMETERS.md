@@ -15,7 +15,7 @@ params = {
 aspace, gl = ArrowSpaceBuilder().build(params, items)
 ```
 
-These are the arrowspace 0.30 builder defaults; a partial dict is accepted. They are fallback values only. For a production index, derive base parameters with [Automated tuning with `arrowspace_tuner`](#automated-tuning-with-arrowspace_tuner) on a representative sample of up to 10,000 items, then build with the full corpus.
+These are the arrowspace 0.31 builder defaults; a partial dict is accepted. They are fallback values only. For a production index, derive base parameters with [Automated tuning with `arrowspace_tuner`](#automated-tuning-with-arrowspace_tuner) on a representative sample of up to 10,000 items, then build with the full corpus.
 
 ## Parameter reference
 
@@ -38,7 +38,7 @@ Edges with $$d > \text{eps}$$ are discarded before the k-NN cap. This is the pri
 | Setting | Graph | When to use |
 |---|---|---|
 | Very small ($$< 0.1$$) | Very sparse; risk of disconnected components and zero $$λτ$$ scores | High-precision embeddings, tight clusters expected |
-| Moderate ($$0.5$$–$$1.0$$) | Sparse but connected | General-purpose start point (0.30 default: 0.5) |
+| Moderate ($$0.5$$–$$1.0$$) | Sparse but connected | General-purpose start point (0.31 default: 0.5) |
 | Large ($$> 1.0$$) | Dense; many candidates pass threshold | High-dimensional or spread-out embeddings |
 
 **Notes on scale:** ArrowSpace internally normalises items to unit norm, then computes cosine distances. If your raw embedding values are very small (e.g. $$10^{-2}$$), the dot products may be unstable at low `eps`. A common fix is to scale normalised embeddings before building (e.g. multiply by 12.0) and raise `eps` correspondingly (e.g. 1.0–1.5).
@@ -60,7 +60,7 @@ Edges with $$d > \text{eps}$$ are discarded before the k-NN cap. This is the pri
 | Setting | Graph | When to use |
 |---|---|---|
 | Small (3–6) | Sparse, fast to build | Speed-critical, large N, or known clean manifold |
-| Moderate (12–25) | Well-connected, stable spectra | General use (0.30 default: 12) |
+| Moderate (12–25) | Well-connected, stable spectra | General use (0.31 default: 12) |
 | Large ($$> 25$$) | Dense, $$O(N \cdot k)$$ edges | Noisy embeddings, need robust connectivity |
 
 Larger `k` increases memory and compute cost for both the item graph and the subsequent feature Laplacian.
@@ -117,7 +117,7 @@ Controls how sharply weights decay with distance.
 |---|---|
 | **Type** | `int` |
 | **Range** | $$1 \dots N$$ |
-| **Default** | `6` (0.30 default) |
+| **Default** | `6` (0.31 default) |
 
 **Description:** Number of results returned by `search` when no `k` override is passed. Any `k` passed at query time takes precedence, so this is not typically a tuning target.
 
@@ -126,7 +126,7 @@ Controls how sharply weights decay with distance.
 ## Quick reference
 
 ```python
-# 0.30 defaults (general-purpose start)
+# 0.31 defaults (general-purpose start)
 {
     "eps": 0.5,
     "k": 12,
