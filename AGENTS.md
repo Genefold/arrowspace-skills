@@ -5,7 +5,7 @@ This repository contains portable skill definitions for the ArrowSpace spectral 
 ## Key facts
 
 - **ArrowSpace** is a vector database with spectral (graph Laplacian) awareness
-- **Target version**: arrowspace-rs 0.30.0 / pyarrowspace 0.30.0 (tau is an alpha-beta blend weight; builder defaults eps=0.5, k=12, topk=6)
+- **Target version**: arrowspace-rs 0.31.0 / pyarrowspace 0.31.0 (tau is an alpha-beta blend weight; builder defaults eps=0.5, k=12, topk=6)
 - **Rust core**: `arrowspace-rs` at github.com/tuned-org-uk/arrowspace-rs
 - **Python bindings**: `pyarrowspace` at github.com/tuned-org-uk/pyarrowspace, pip-installable as `arrowspace`
 - **JOSS paper**: doi:10.21105/joss.09002
@@ -24,7 +24,7 @@ skills/                     # Portable skill definitions (any agent)
 
 ## Common operations
 
-1. `uv pip install "arrowspace>=0.30.0"` to install the Python bindings
+1. `uv pip install "arrowspace>=0.31.0"` to install the Python bindings
 2. `ArrowSpaceBuilder().build(params, items)` to create an index
 3. `aspace.search(query, gl, tau)` to query
 4. Use the helpers in `skills/scripts/` for parameter suggestion and tau tuning

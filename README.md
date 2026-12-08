@@ -7,7 +7,7 @@ Portable skill definitions for working with **ArrowSpace** — a spectral vector
 ## Quick Start
 
 ```bash
-uv pip install "arrowspace>=0.30.0"
+uv pip install "arrowspace>=0.31.0"
 ```
 
 Then:
@@ -42,9 +42,9 @@ aspace, gl = ArrowSpaceBuilder().build(graph_params, items)
 | Resource | Link |
 |---|---|
 | **JOSS paper** | [doi:10.21105/joss.09002](https://doi.org/10.21105/joss.09002) |
-| **Rust library** | [arrowspace-rs v0.30.0](https://github.com/tuned-org-uk/arrowspace-rs/releases/tag/v0.30.0) |
+| **Rust library** | [arrowspace-rs v0.31.0](https://crates.io/crates/arrowspace/0.31.0) |
 | **Python bindings** | [github.com/tuned-org-uk/pyarrowspace](https://github.com/tuned-org-uk/pyarrowspace) |
-| **Python bindings** | [pyarrowspace v0.30.0](https://github.com/tuned-org-uk/pyarrowspace/releases/tag/v0.30.0); `uv pip install "arrowspace>=0.30.0"` |
+| **Python bindings** | [pyarrowspace v0.31.0](https://github.com/tuned-org-uk/pyarrowspace/releases/tag/v0.31.0); `uv pip install "arrowspace>=0.31.0"` |
 | **crates.io** | `cargo add arrowspace` |
 | **Presentation 1** | [Spectral Indexing overview](https://docs.google.com/presentation/d/1f1Zu3FTXltbsXLonflG-7yra4l383B6sbhIgnbx226g/) |
 | **Presentation 2** | [ArrowSpace deep-dive](https://docs.google.com/presentation/d/1Mtz-_85qpVROnp4U2VrnlSHn0266Z1yc_HfjUtfxYLs) |
@@ -81,7 +81,7 @@ cp SKILL.md .opencode/skills/arrowspace/SKILL.md
 Supporting Python scripts live in `skills/scripts/` — no install needed. Ensure the core library is available, then import them directly:
 
 ```bash
-uv pip install "arrowspace>=0.30.0"
+uv pip install "arrowspace>=0.31.0"
 ```
 
 ```python
